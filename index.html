@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dibujando formas con Canvas</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      color: #e0e0e0;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top left, #0d0d0d, #1a1a1a);
+      position: relative;
+    }
+
+    canvas#bgParticles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-top: 20px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    p.description {
+      text-align: center;
+      max-width: 700px;
+      margin: 10px auto 40px auto;
+      color: #bbb;
+      font-size: 1rem;
+    }
+
+    .card {
+      background: #1e1e1e;
+      border-radius: 1rem;
+      padding: 20px;
+      margin: 20px auto;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+      max-width: 300px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, rgba(0, 188, 212, 0.15), transparent, rgba(33, 150, 243, 0.15));
+      animation: shine 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shine {
+      0% {
+        transform: rotate(0deg) translate(-100%, -100%);
+      }
+
+      50% {
+        transform: rotate(45deg) translate(100%, 100%);
+      }
+
+      100% {
+        transform: rotate(90deg) translate(-100%, -100%);
+      }
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 188, 212, 0.8);
+      filter: brightness(1.1);
+    }
+
+    canvas {
+      background: #111;
+      border: 1px solid #2c2c2c;
+      border-radius: .5rem;
+      display: block;
+      margin: 15px auto;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    canvas:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 188, 212, 0.7);
+    }
+
+    .btn-custom {
+      margin-top: 10px;
+      background: linear-gradient(90deg, #00bcd4, #2196f3);
+      border: none;
+      color: white;
+      border-radius: 30px;
+      padding: 0.5rem 1.5rem;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .btn-custom:hover {
+      box-shadow: 0 0 20px rgba(0, 188, 212, 0.8);
+      transform: scale(1.05);
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 0 10px 50px 10px;
+    }
+
+    h5 {
+      margin-bottom: 10px;
+      color: #00bcd4;
+    }
+
+    .card p {
+      transition: color 0.3s ease;
+    }
+
+    .card:hover p {
+      color: #fff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    footer {
+      text-align: center;
+      margin: 40px 0 20px 0;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bgParticles"></canvas>
+
+  <h1>Práctica de Gráficos en Canvas</h1>
+  <p class="description">
+    Exploramos las capacidades de la API <code>&lt;canvas&gt;</code> de HTML5 para dibujar gráficos interactivos.
+  </p>
+
+  <div class="container">
+        <!-- Tarjeta 1 -->
+    <div class="card">
+      <h5>Ejemplo 1: Dibujar Rectángulos</h5>
+      <p>
+        Este ejercicio muestra cómo dibujar, borrar y trazar rectángulos en un <code>&lt;canvas&gt;</code> usando
+        <code>fillRect()</code>, <code>clearRect()</code> y <code>strokeRect()</code>.
+      </p>
+      <canvas id="canvas1" width="200" height="200"></canvas>
+      <button class="btn-custom" onclick="drawRectangles()">Ver Rectángulos</button>
+    </div>
+
+    <!-- Tarjeta 2 -->
+    <div class="card">
+      <h5>Ejemplo 2: Dibujar Trazados (Paths)</h5>
+      <p class="text-muted" style="font-size:0.9rem; text-align:justify;">
+        Un trazado es una lista de puntos conectados por líneas o curvas. 
+        Aquí dibujaremos un triángulo usando <code>beginPath()</code>, <code>lineTo()</code> y <code>fill()</code>.
+      </p>
+      <canvas id="canvas2" width="200" height="200"></canvas>
+      <button class="btn-custom" onclick="drawPaths()">Ver Triángulo</button>
+    </div>
+
+    <!-- Tarjeta 3 -->
+    <div class="card">
+      <h5>Ejemplo 3: Mover la pluma y dibujar una cara sonriente</h5>
+      <p class="text-muted" style="font-size:0.9rem; text-align:justify;">
+        Usamos <code>moveTo()</code> para mover la "pluma" sin dibujar y crear líneas o curvas independientes.
+      </p>
+      <canvas id="canvas3" width="200" height="200"></canvas>
+      <button class="btn-custom" onclick="drawSmile()">Ver Cara Sonriente</button>
+    </div>
+
+    <!-- Tarjeta 4 -->
+    <div class="card">
+      <h5>Ejemplo 4: Dibujar Líneas con lineTo()</h5>
+      <p class="text-muted" style="font-size:0.9rem; text-align:justify;">
+        Dibujamos triángulos usando <code>moveTo()</code> y <code>lineTo()</code>. 
+        Observa la diferencia entre triángulo relleno y contorneado.
+      </p>
+      <canvas id="canvas4" width="200" height="200"></canvas>
+      <button class="btn-custom" onclick="drawLines()">Ver Triángulos</button>
+    </div>
+
+    <!-- Tarjeta 5 -->
+    <div class="card">
+      <h5>Ejemplo 5: Arcos y círculos</h5>
+      <p class="text-muted" style="font-size:0.9rem; text-align:justify;">
+        Dibujamos múltiples arcos con diferentes ángulos y direcciones usando <code>arc()</code>.
+      </p>
+      <canvas id="canvas5" width="150" height="200"></canvas>
+      <button class="btn-custom" onclick="drawArcs()">Ver Arcos</button>
+    </div>
+
+    <!-- Tarjeta 6 - Curva cuadrática -->
+    <div class="card">
+      <h5>Ejemplo 6: Curva Cuadrática de Bézier</h5>
+      <p class="text-muted" style="font-size:0.9rem; text-align:justify;">
+        Esta curva utiliza un punto de control para crear formas suaves y orgánicas.
+      </p>
+      <canvas id="canvas6a" width="180" height="150"></canvas>
+      <button class="btn-custom" onclick="drawQuadratic()">Ver Curva Cuadrática</button>
+    </div>
+
+    <!-- Tarjeta 7 - Curva cúbica -->
+    <div class="card">
+      <h5>Ejemplo 7: Curva Cúbica de Bézier</h5>
+      <p class="text-muted" style="font-size:0.9rem; text-align:justify;">
+        Esta curva utiliza dos puntos de control para crear formas más complejas, como un corazón.
+      </p>
+      <canvas id="canvas6b" width="180" height="150"></canvas>
+      <button class="btn-custom" onclick="drawCubic()">Ver Curva Cúbica</button>
+    </div>
+
+    <!-- Tarjeta 8 -->
+    <div class="card">
+      <h5>Ejemplo 8: Combinación de trazados y rectángulos</h5>
+      <p class="text-muted" style="font-size:0.9rem; text-align:justify;">
+        Combinamos rectángulos, arcos y curvas de Bézier para crear una figura más compleja con detalles.
+      </p>
+      <canvas id="canvas7" width="200" height="200"></canvas>
+      <button class="btn-custom" onclick="drawComplex()">Ver Figura Compleja</button>
+    </div>
+
+    <!-- Tarjeta 9 -->
+    <div class="card">
+      <h5>Ejemplo 9: Objetos Path2D</h5>
+      <p class="text-muted" style="font-size:0.9rem; text-align:justify;">
+        Usamos Path2D para almacenar trazados reutilizables, como un rectángulo y un círculo.
+      </p>
+      <canvas id="canvas8" width="200" height="100"></canvas>
+      <button class="btn-custom" onclick="drawPath2D()">Ver Path2D</button>
+    </div>
+
+    <!-- Tarjeta 10 -->
+    <div class="card">
+      <h5>Ejemplo 10: Path2D con SVG paths</h5>
+      <p class="text-muted" style="font-size:0.9rem; text-align:justify;">
+        Creamos un Path2D usando datos de un trazado SVG, que dibuja un cuadrado simple.
+      </p>
+      <canvas id="canvas9" width="120" height="120"></canvas>
+      <button class="btn-custom" onclick="drawSVGPath()">Ver SVG Path</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  </div>
+
+  <footer>
+    21200647 Luz María Cruz García
+  </footer>
+
+</body>
+
+</html>
