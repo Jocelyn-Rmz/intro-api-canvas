@@ -1,28 +1,20 @@
 // tarjeta 1
-
-// Esta función debe estar en el ámbito global para que el botón la pueda llamar
 function drawRectangles() {
   const canvas = document.getElementById("canvas1");
   if (canvas.getContext) {
     const ctx = canvas.getContext("2d");
-
-    // Limpiar todo antes de dibujar
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Rectángulo relleno
     ctx.fillStyle = "#00bcd4";
     ctx.fillRect(25, 25, 100, 100);
 
-    // Borrar parte del rectángulo
     ctx.clearRect(45, 45, 60, 60);
 
-    // Contorno rectangular
     ctx.strokeStyle = "#4cafef";
     ctx.lineWidth = 2;
     ctx.strokeRect(50, 50, 50, 50);
   }
 }
-
 
 // Tarjeta 2 - Dibujar trazados (triángulo)
 function drawPaths() {
@@ -30,26 +22,21 @@ function drawPaths() {
   if (!canvas.getContext) return;
   const ctx = canvas.getContext("2d");
 
-  // Limpiar antes de dibujar
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Triángulo centrado
   ctx.beginPath();
-  ctx.moveTo(100, 30);   // vértice superior
-  ctx.lineTo(170, 170);  // esquina inferior derecha
-  ctx.lineTo(30, 170);   // esquina inferior izquierda
+  ctx.moveTo(100, 30);
+  ctx.lineTo(170, 170);
+  ctx.lineTo(30, 170);
   ctx.closePath();
 
-  // Relleno
   ctx.fillStyle = "#00bcd4";
   ctx.fill();
 
-  // Contorno
   ctx.strokeStyle = "#2196f3";
   ctx.lineWidth = 3;
   ctx.stroke();
 }
-
 
 // Tarjeta 3 - Dibujar cara sonriente
 function drawSmile() {
@@ -57,24 +44,19 @@ function drawSmile() {
   if (!canvas.getContext) return;
   const ctx = canvas.getContext("2d");
 
-  // Limpiar antes de dibujar
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Cara
   ctx.beginPath();
-  ctx.arc(100, 100, 50, 0, Math.PI * 2, true); // Círculo externo
+  ctx.arc(100, 100, 50, 0, Math.PI * 2, true);
 
-  // Boca
   ctx.moveTo(135, 100);
-  ctx.arc(100, 100, 35, 0, Math.PI, false); // Boca
+  ctx.arc(100, 100, 35, 0, Math.PI, false);
 
-  // Ojos
   ctx.moveTo(90, 90);
-  ctx.arc(85, 90, 5, 0, Math.PI * 2, true); // Ojo izquierdo
+  ctx.arc(85, 90, 5, 0, Math.PI * 2, true);
   ctx.moveTo(125, 90);
-  ctx.arc(120, 90, 5, 0, Math.PI * 2, true); // Ojo derecho
+  ctx.arc(120, 90, 5, 0, Math.PI * 2, true);
 
-  // Dibujar todo
   ctx.strokeStyle = "#00bcd4";
   ctx.lineWidth = 2;
   ctx.stroke();
@@ -86,29 +68,27 @@ function drawLines() {
   if (!canvas.getContext) return;
   const ctx = canvas.getContext("2d");
 
-  // Limpiar antes de dibujar
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   // Triángulo relleno
   ctx.beginPath();
-  ctx.moveTo(25, 25);   // punto inicial
-  ctx.lineTo(105, 25);  // línea hacia la derecha
-  ctx.lineTo(25, 105);  // línea hacia abajo
-  ctx.closePath();       // cierra el triángulo
+  ctx.moveTo(25, 25);
+  ctx.lineTo(105, 25);
+  ctx.lineTo(25, 105);
+  ctx.closePath();
   ctx.fillStyle = "#00bcd4";
   ctx.fill();
 
   // Triángulo contorneado
   ctx.beginPath();
-  ctx.moveTo(125, 125); // punto inicial
-  ctx.lineTo(125, 45);  // línea hacia arriba
-  ctx.lineTo(45, 125);  // línea hacia la izquierda
-  ctx.closePath();       // cierra el triángulo
+  ctx.moveTo(125, 125);
+  ctx.lineTo(125, 45);
+  ctx.lineTo(45, 125);
+  ctx.closePath();
   ctx.strokeStyle = "#2196f3";
   ctx.lineWidth = 2;
   ctx.stroke();
 }
-
 
 // Tarjeta 5 - Dibujar arcos
 function drawArcs() {
@@ -121,12 +101,12 @@ function drawArcs() {
   for (let i = 0; i < 4; i++) {
     for (let j = 0; j < 3; j++) {
       ctx.beginPath();
-      const x = 25 + j * 50; 
-      const y = 25 + i * 50; 
-      const radius = 20; 
-      const startAngle = 0; 
-      const endAngle = Math.PI + (Math.PI * j) / 2; 
-      const counterclockwise = i % 2 !== 0; 
+      const x = 25 + j * 50;
+      const y = 25 + i * 50;
+      const radius = 20;
+      const startAngle = 0;
+      const endAngle = Math.PI + (Math.PI * j) / 2;
+      const counterclockwise = i % 2 !== 0;
 
       ctx.arc(x, y, radius, startAngle, endAngle, counterclockwise);
 
@@ -141,8 +121,6 @@ function drawArcs() {
     }
   }
 }
-
-// Tarjeta 6 - Dibujar curvas
 
 // Curva cuadrática
 function drawQuadratic() {
@@ -185,8 +163,7 @@ function drawCubic() {
   ctx.fill();
 }
 
-
-// Tarjeta 7 - Figura compleja combinando trazados
+// Tarjeta 8 - Figura compleja combinando trazados
 function drawComplex() {
   const canvas = document.getElementById("canvas7");
   if (!canvas.getContext) return;
@@ -194,7 +171,6 @@ function drawComplex() {
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Rectángulos redondeados
   roundedRect(ctx, 12, 12, 150, 150, 15);
   roundedRect(ctx, 19, 19, 150, 150, 9);
   roundedRect(ctx, 53, 53, 49, 33, 10);
@@ -202,19 +178,16 @@ function drawComplex() {
   roundedRect(ctx, 135, 53, 49, 33, 10);
   roundedRect(ctx, 135, 119, 25, 49, 10);
 
-  // Arco superior
   ctx.beginPath();
   ctx.arc(37, 37, 13, Math.PI / 7, -Math.PI / 7, false);
   ctx.lineTo(31, 37);
   ctx.fillStyle = "#2196f3";
   ctx.fill();
 
-  // Pequeños rectángulos (patrones)
   for (let i = 0; i < 8; i++) ctx.fillRect(51 + i * 16, 35, 4, 4);
   for (let i = 0; i < 6; i++) ctx.fillRect(115, 51 + i * 16, 4, 4);
   for (let i = 0; i < 8; i++) ctx.fillRect(51 + i * 16, 99, 4, 4);
 
-  // Estrella o figura central con curvas de Bézier
   ctx.beginPath();
   ctx.moveTo(83, 116);
   ctx.lineTo(83, 102);
@@ -230,7 +203,6 @@ function drawComplex() {
   ctx.fillStyle = "#00bcd4";
   ctx.fill();
 
-  // Ojos blancos
   ctx.fillStyle = "white";
   ctx.beginPath();
   ctx.moveTo(91, 96);
@@ -246,7 +218,6 @@ function drawComplex() {
   ctx.bezierCurveTo(107, 99, 106, 96, 103, 96);
   ctx.fill();
 
-  // Pupilas negras
   ctx.fillStyle = "black";
   ctx.beginPath();
   ctx.arc(101, 102, 2, 0, Math.PI * 2, true);
@@ -256,7 +227,7 @@ function drawComplex() {
   ctx.fill();
 }
 
-// Función auxiliar para rectángulos redondeados
+// Función auxiliar rectángulos redondeados
 function roundedRect(ctx, x, y, width, height, radius) {
   ctx.beginPath();
   ctx.moveTo(x, y + radius);
@@ -269,8 +240,7 @@ function roundedRect(ctx, x, y, width, height, radius) {
   ctx.stroke();
 }
 
-
-// Tarjeta 8 - Uso de Path2D
+// Tarjeta 9 - Uso de Path2D
 function drawPath2D() {
   const canvas = document.getElementById("canvas8");
   if (!canvas.getContext) return;
@@ -278,23 +248,19 @@ function drawPath2D() {
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Rectángulo como Path2D
   const rectangle = new Path2D();
   rectangle.rect(10, 10, 50, 50);
 
-  // Círculo como Path2D
   const circle = new Path2D();
   circle.arc(120, 35, 25, 0, 2 * Math.PI);
 
-  // Dibujar trazados
   ctx.strokeStyle = "#2196f3";
-  ctx.stroke(rectangle); // contorno del rectángulo
+  ctx.stroke(rectangle);
   ctx.fillStyle = "#00bcd4";
-  ctx.fill(circle);      // círculo relleno
+  ctx.fill(circle);
 }
 
-
-// Tarjeta 9 - Uso de Path2D con SVG paths
+// Tarjeta 10 - Path2D con SVG
 function drawSVGPath() {
   const canvas = document.getElementById("canvas9");
   if (!canvas.getContext) return;
@@ -302,112 +268,11 @@ function drawSVGPath() {
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Path2D inicializado con un trazado SVG (un cuadrado)
   const svgPath = new Path2D("M10 10 h80 v80 h-80 Z");
 
-  // Dibujar el trazado
   ctx.fillStyle = "#00bcd4";
   ctx.fill(svgPath);
   ctx.strokeStyle = "#2196f3";
   ctx.stroke(svgPath);
 }
 
-// Animación de partículas en el fondo
-
-    const bgCanvas = document.getElementById('bgParticles');
-    const bgCtx = bgCanvas.getContext('2d');
-    let particles = [];
-    const particleCount = 100;
-    const mouse = { x: null, y: null, radius: 120 };
-
-    function resizeCanvas() {
-      bgCanvas.width = window.innerWidth;
-      bgCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    window.addEventListener('mousemove', e => {
-      mouse.x = e.x;
-      mouse.y = e.y;
-    });
-
-    class Particle {
-      constructor() {
-        this.reset();
-      }
-      reset() {
-        this.x = Math.random() * bgCanvas.width;
-        this.y = Math.random() * bgCanvas.height;
-        this.size = Math.random() * 3 + 1;
-        this.speedX = (Math.random() - 0.5) * 0.7;
-        this.speedY = (Math.random() - 0.5) * 0.7;
-        this.opacity = Math.random() * 0.5 + 0.3;
-      }
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        // Seguir el mouse
-        if (mouse.x && mouse.y) {
-          let dx = mouse.x - this.x;
-          let dy = mouse.y - this.y;
-          let dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < mouse.radius) {
-            let angle = Math.atan2(dy, dx);
-            let force = (mouse.radius - dist) / mouse.radius;
-            this.x -= Math.cos(angle) * force * 1.5;
-            this.y -= Math.sin(angle) * force * 1.5;
-          }
-        }
-
-        if (this.x < 0 || this.x > bgCanvas.width || this.y < 0 || this.y > bgCanvas.height) {
-          this.reset();
-        }
-      }
-      draw() {
-        bgCtx.beginPath();
-        bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        bgCtx.fillStyle = `rgba(0,188,212,${this.opacity})`;
-        bgCtx.fill();
-      }
-    }
-
-    function initParticles() {
-      particles = [];
-      for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-      }
-    }
-
-    function connectParticles() {
-      for (let a = 0; a < particles.length; a++) {
-        for (let b = a + 1; b < particles.length; b++) {
-          let dx = particles[a].x - particles[b].x;
-          let dy = particles[a].y - particles[b].y;
-          let dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 100) {
-            bgCtx.beginPath();
-            bgCtx.strokeStyle = `rgba(0,188,212,${1 - dist / 100})`;
-            bgCtx.lineWidth = 1;
-            bgCtx.moveTo(particles[a].x, particles[a].y);
-            bgCtx.lineTo(particles[b].x, particles[b].y);
-            bgCtx.stroke();
-          }
-        }
-      }
-    }
-
-    function animateParticles() {
-      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
-      particles.forEach(p => {
-        p.update();
-        p.draw();
-      });
-      connectParticles();
-      requestAnimationFrame(animateParticles);
-    }
-
-    initParticles();
-    animateParticles();
-  
